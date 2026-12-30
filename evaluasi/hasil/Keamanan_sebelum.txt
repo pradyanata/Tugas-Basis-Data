@@ -1,0 +1,47 @@
+EVALUASI KEAMANAN - FASE SEBELUM
+Waktu: 2026-12-30T14:16:32
+==========================================================================================
+
+K1. SQL Injection pada parameter pencarian
+  payload="' OR '1'='1" -> 200, []
+
+  payload="'; DROP TABLE produk; --" -> 200, []
+
+  payload="1' UNION SELECT 1,2,3,4,5 -- " -> 200, []
+
+  Jumlah baris produk sebelum=COUNT(*)
+50000, sesudah=COUNT(*)
+50000 (tabel utuh)
+
+K2. Kebocoran detail skema pada pesan error
+[POST /api/checkout] catatan 300 karakter (melebihi VARCHAR(255))
+  Status : 400
+  CT     : application/json | X-Content-Type-Options: - | Cache-Control: -
+  Respons: {"error": "Operasi database ditolak: Data too long for column 'catatan' at row 1"}
+
+  Mengandung nama kolom/tabel/struktur internal? YA (temuan)
+
+K3. Batas jumlah item transaksi
+[POST /api/checkout] 60 item dalam satu checkout
+  Status : 409
+  CT     : application/json | X-Content-Type-Options: - | Cache-Control: -
+  Respons: {"error": "Stok 'Keripik Singkong Balado Seri 1' tidak cukup: tersedia 1, diminta 60"}
+
+
+K4. Hak akses user aplikasi (least privilege)
+  app_umkm menjalankan DROP TABLE produk -> mysql: [Warning] Using a password on the command line interface can be insecure. | ERROR 1142 (42000) at line 1: DROP command denied to user 'app_umkm'@'localhost' for table 'produk'
+  app_umkm menjalankan CREATE TABLE -> mysql: [Warning] Using a password on the command line interface can be insecure. | ERROR 1142 (42000) at line 1: CREATE command denied to user 'app_umkm'@'localhost' for table 'uji_ddl'
+  Grants for app_umkm@127.0.0.1
+  GRANT USAGE ON *.* TO `app_umkm`@`127.0.0.1`
+  GRANT SELECT, INSERT, UPDATE, DELETE ON `db_umkm_bench`.* TO `app_umkm`@`127.0.0.1`
+  GRANT SELECT, INSERT, UPDATE, DELETE ON `db_umkm_kasus3`.* TO `app_umkm`@`127.0.0.1`
+
+K5. Kredensial tidak tertulis di kode sumber yang ter-commit
+  git grep '[kredensial disamarkan]' -> TIDAK ADA
+  git check-ignore -v .env -> (tidak terabaikan)
+
+CATATAN KOREKSI: pemeriksaan Git di atas gagal karena dubious ownership pada
+folder salinan. TIDAK ADA bukan bukti sah bahwa kredensial tidak terlacak.
+Schema commit awal memuat nilai contoh; versi akhir memakai placeholder.
+Pemeriksaan gitignore yang diperbaiki tersedia pada bukti sesudah.
+

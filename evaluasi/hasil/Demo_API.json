@@ -1,0 +1,399 @@
+{
+  "events": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "request": null,
+      "status": 200,
+      "response": {
+        "database": "db_umkm_kasus3",
+        "status": "ok"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/produk?q=Kopi",
+      "request": null,
+      "status": 200,
+      "response": [
+        {
+          "aktif": 1,
+          "harga": 45000.0,
+          "id_kategori": 2,
+          "id_produk": 3,
+          "kode_produk": "UMK-003",
+          "nama_kategori": "Minuman",
+          "nama_produk": "Kopi Robusta Gresik 200g",
+          "stok": 19
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/pelanggan",
+      "request": {
+        "nama": "Pelanggan Demo",
+        "email": "demo-final@contoh.id",
+        "no_hp": "081200000000",
+        "alamat": "Gresik"
+      },
+      "status": 201,
+      "response": {
+        "alamat": "Gresik",
+        "email": "demo-final@contoh.id",
+        "id_pelanggan": 5,
+        "nama": "Pelanggan Demo",
+        "no_hp": "081200000000"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/pelanggan/5",
+      "request": {
+        "nama": "Pelanggan Demo Diperbarui",
+        "email": "demo-final@contoh.id",
+        "no_hp": "081200000000",
+        "alamat": "Gresik"
+      },
+      "status": 200,
+      "response": {
+        "alamat": "Gresik",
+        "email": "demo-final@contoh.id",
+        "id_pelanggan": 5,
+        "nama": "Pelanggan Demo Diperbarui",
+        "no_hp": "081200000000"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/pelanggan/5",
+      "request": null,
+      "status": 204,
+      "response": null
+    },
+    {
+      "method": "POST",
+      "path": "/api/checkout",
+      "request": {
+        "id_pelanggan": 2,
+        "items": [
+          {
+            "id_produk": 1,
+            "jumlah": 2
+          },
+          {
+            "id_produk": 7,
+            "jumlah": 1
+          }
+        ]
+      },
+      "status": 201,
+      "response": {
+        "catatan": null,
+        "id_pelanggan": 2,
+        "id_pesanan": 2,
+        "items": [
+          {
+            "harga_satuan": 22000.0,
+            "id_detail": 3,
+            "id_produk": 1,
+            "jumlah": 2,
+            "nama_produk": "Keripik Singkong Balado 250g",
+            "subtotal": 44000.0
+          },
+          {
+            "harga_satuan": 15000.0,
+            "id_detail": 4,
+            "id_produk": 7,
+            "jumlah": 1,
+            "nama_produk": "Gantungan Kunci Kayu",
+            "subtotal": 15000.0
+          }
+        ],
+        "nama_pelanggan": "Bagas Pratama",
+        "nomor_pesanan": "ORD-20261230-2E7507E8",
+        "status": "Diproses",
+        "tanggal_pesanan": "2026-12-30 14:29:42",
+        "total_harga": 59000.0
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/checkout",
+      "request": {
+        "id_pelanggan": 2,
+        "items": [
+          {
+            "id_produk": 1,
+            "jumlah": 3
+          },
+          {
+            "id_produk": 7,
+            "jumlah": 1
+          }
+        ]
+      },
+      "status": 409,
+      "response": {
+        "error": "Operasi database ditolak"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/checkout",
+      "request": {
+        "id_pelanggan": 1,
+        "items": [
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          },
+          {
+            "id_produk": 1,
+            "jumlah": 1
+          }
+        ]
+      },
+      "status": 400,
+      "response": {
+        "error": "Satu checkout maksimal 20 item"
+      }
+    }
+  ],
+  "before": "id_produk\tstok\n1\t38\n7\t2\npesanan\n1\ndetail\n2\n",
+  "commit": "id_produk\tstok\n1\t36\n7\t1\npesanan\n2\ndetail\n4\n",
+  "rollback": "id_produk\tstok\n1\t36\n7\t1\npesanan\n2\ndetail\n4\n",
+  "rollback_equal": true
+}

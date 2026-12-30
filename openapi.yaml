@@ -1,0 +1,261 @@
+openapi: 3.0.3
+info:
+  title: API Toko Online UMKM
+  version: 1.1.0
+  description: Spesifikasi OpenAPI untuk integrasi Flask + MySQL (Kasus 3, PjBL mandiri).
+  contact:
+    name: Satria Pradyanata Lucky Passa
+servers:
+  - url: http://127.0.0.1:5000
+    description: Server lokal Flask
+tags:
+  - name: Umum
+  - name: Kategori
+  - name: Pelanggan
+  - name: Produk
+  - name: Pesanan
+  - name: Transaksi
+paths:
+  /api/health:
+    get:
+      tags: [Umum]
+      summary: Cek koneksi pool ke MySQL
+      responses:
+        '200':
+          description: Koneksi aktif
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: {type: string, example: ok}
+                  database: {type: string, example: db_umkm_kasus3}
+  /api/kategori:
+    get:
+      tags: [Kategori]
+      summary: Daftar seluruh kategori
+      responses:
+        '200': {description: Daftar kategori}
+    post:
+      tags: [Kategori]
+      summary: Tambah kategori baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nama_kategori]
+              properties:
+                nama_kategori: {type: string, maxLength: 50}
+      responses:
+        '201': {description: Kategori dibuat}
+        '400': {description: Isian tidak valid}
+        '409': {description: Nama kategori sudah terdaftar}
+  /api/pelanggan:
+    get:
+      tags: [Pelanggan]
+      summary: Daftar seluruh pelanggan
+      responses:
+        '200': {description: Daftar pelanggan}
+    post:
+      tags: [Pelanggan]
+      summary: Tambah pelanggan baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nama, email, no_hp, alamat]
+              properties:
+                nama: {type: string, maxLength: 100}
+                email: {type: string, maxLength: 120}
+                no_hp: {type: string, maxLength: 20}
+                alamat: {type: string, maxLength: 200}
+      responses:
+        '201': {description: Pelanggan dibuat}
+        '400': {description: Isian tidak valid}
+        '409': {description: Email sudah terdaftar}
+  /api/pelanggan/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: {type: integer}
+    get:
+      tags: [Pelanggan]
+      summary: Detail satu pelanggan
+      responses:
+        '200': {description: Data pelanggan}
+        '404': {description: Tidak ditemukan}
+    put:
+      tags: [Pelanggan]
+      summary: Ubah data pelanggan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nama, email, no_hp, alamat]
+              properties:
+                nama: {type: string}
+                email: {type: string}
+                no_hp: {type: string}
+                alamat: {type: string}
+      responses:
+        '200': {description: Data diperbarui}
+        '404': {description: Tidak ditemukan}
+        '409': {description: Email sudah terdaftar}
+    delete:
+      tags: [Pelanggan]
+      summary: Hapus pelanggan
+      responses:
+        '204': {description: Berhasil dihapus}
+        '404': {description: Tidak ditemukan}
+        '409': {description: Masih punya pesanan}
+  /api/produk:
+    get:
+      tags: [Produk]
+      summary: Daftar produk dengan filter opsional
+      parameters:
+        - in: query
+          name: q
+          schema: {type: string}
+          description: Pencarian bagian nama produk (LIKE)
+        - in: query
+          name: kategori
+          schema: {type: integer}
+          description: Filter id_kategori
+      responses:
+        '200': {description: Daftar produk (maks. 100 baris)}
+    post:
+      tags: [Produk]
+      summary: Tambah produk baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [kode_produk, nama_produk, id_kategori, harga, stok]
+              properties:
+                kode_produk: {type: string, maxLength: 20}
+                nama_produk: {type: string, maxLength: 100}
+                id_kategori: {type: integer}
+                harga: {type: number}
+                stok: {type: integer, minimum: 0}
+      responses:
+        '201': {description: Produk dibuat}
+        '404': {description: Kategori tidak ditemukan}
+        '409': {description: Kode produk sudah terdaftar}
+  /api/produk/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: {type: integer}
+    get:
+      tags: [Produk]
+      summary: Detail satu produk
+      responses:
+        '200': {description: Data produk}
+        '404': {description: Tidak ditemukan}
+    put:
+      tags: [Produk]
+      summary: Ubah produk
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nama_produk, id_kategori, harga, stok]
+              properties:
+                nama_produk: {type: string, maxLength: 100}
+                id_kategori: {type: integer, minimum: 1}
+                harga: {type: number, exclusiveMinimum: true, minimum: 0}
+                stok: {type: integer, minimum: 0}
+      responses:
+        '200': {description: Data diperbarui}
+        '400': {description: Isian tidak valid}
+        '404': {description: Tidak ditemukan}
+    delete:
+      tags: [Produk]
+      summary: Hapus produk
+      responses:
+        '204': {description: Berhasil dihapus}
+        '404': {description: Tidak ditemukan}
+        '409': {description: Masih terikat pada detail pesanan}
+  /api/pesanan:
+    get:
+      tags: [Pesanan]
+      summary: Daftar pesanan terbaru
+      responses:
+        '200': {description: Daftar pesanan (maks. 100 baris)}
+  /api/pesanan/{id}:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: {type: integer}
+    get:
+      tags: [Pesanan]
+      summary: Detail pesanan beserta item
+      responses:
+        '200': {description: Header dan item pesanan}
+        '404': {description: Tidak ditemukan}
+  /api/pesanan/{id}/status:
+    parameters:
+      - in: path
+        name: id
+        required: true
+        schema: {type: integer}
+    patch:
+      tags: [Pesanan]
+      summary: Ubah status pesanan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  type: string
+                  enum: [Diproses, Dikirim, Selesai, Dibatalkan]
+      responses:
+        '200': {description: Status diperbarui}
+        '400': {description: Status tidak dikenal}
+        '404': {description: Tidak ditemukan}
+  /api/checkout:
+    post:
+      tags: [Transaksi]
+      summary: Checkout lintas tabel dengan komit atau rollback atomik
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id_pelanggan, items]
+              properties:
+                id_pelanggan: {type: integer}
+                catatan: {type: string, maxLength: 255}
+                items:
+                  type: array
+                  minItems: 1
+                  maxItems: 20
+                  items:
+                    type: object
+                    required: [id_produk, jumlah]
+                    properties:
+                      id_produk: {type: integer}
+                      jumlah: {type: integer, minimum: 1, maximum: 1000}
+      responses:
+        '201': {description: Pesanan berhasil dibuat dan stok dipotong}
+        '400': {description: Isian tidak valid}
+        '404': {description: Pelanggan atau produk tidak ada}
+        '409': {description: Stok tidak cukup atau transaksi dibatalkan}

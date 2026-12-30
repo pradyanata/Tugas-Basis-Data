@@ -1,0 +1,40 @@
+EVALUASI INTEROPERABILITAS
+Waktu: 2026-12-30T14:29:38
+==========================================================================================
+
+I1. Versi lingkungan
+  Python 3.12.10 | Flask 3.1.3 | mysql-connector-python 26.10.0
+  mysql_version	charset_server	collation_server
+  8.4.9	utf8mb4	utf8mb4_0900_ai_ci
+
+I2. Charset utf8mb4 pada skema dan koneksi
+  +----------------+--------------------+
+  | TABLE_NAME     | TABLE_COLLATION    |
+  +----------------+--------------------+
+  | detail_pesanan | utf8mb4_0900_ai_ci |
+  | kategori       | utf8mb4_0900_ai_ci |
+  | pelanggan      | utf8mb4_0900_ai_ci |
+  | pesanan        | utf8mb4_0900_ai_ci |
+  | produk         | utf8mb4_0900_ai_ci |
+  +----------------+--------------------+
+
+I3. UTF-8 bulat-bulat (karakter non-ASCII) lewat JSON -> MySQL -> JSON
+[POST /api/pelanggan] POST nama dengan aksen & tanda centang
+  Status : 201
+  CT     : application/json | X-Content-Type-Options: nosniff | Cache-Control: no-store
+  Respons: {"alamat": "Jl. Embun Pagi No. 8, Gresik", "email": "utf8@contoh.id", "id_pelanggan": 20014, "nama": "Café Batik Gresik ✓", "no_hp": "081288889999"}
+
+  MySQL menyimpan: id_pelanggan	nama	HEX(nama) | 20014	Café Batik Gresik ✓	436166C3A920426174696B2047726573696B20E29C93
+  GET kembali -> 200, nama == input? True
+  Raw JSON mengandung karakter UTF-8 literal? False
+
+I4. Kesesuaian dokumentasi OpenAPI dengan rute Flask
+  Jumlah operasi Flask  : 17
+  Jumlah operasi OpenAPI: 17
+  Sama persis? True
+  OpenAPI version: 3.0.3
+
+I5. Klien berbeda (curl) & koleksi Postman
+  curl -i /api/health -> HTTP/1.1 200 OK | Server: Werkzeug/3.1.9 Python/3.12.10 | Date: Wed, 30 Dec 2026 07:29:40 GMT | Content-Type: application/json | Content-Length: 43 | X-Content-Type-Options: nosniff | X-Frame-Options: DENY | Cache-Control: no-store | Connection: close |  | {"database":"db_umkm_bench","status":"ok"}
+  Postman collection valid JSON, jumlah request: 17
+

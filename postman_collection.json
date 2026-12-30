@@ -1,0 +1,131 @@
+{
+  "info": {
+    "name": "Toko Online UMKM - Integrasi MySQL (230602009_satria pradyanata)",
+    "description": "Koleksi uji endpoint REST Flask + MySQL, Pertemuan 13 Basis Data",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://127.0.0.1:5000" }],
+  "item": [
+    {
+      "name": "01. Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "02. GET daftar kategori",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/kategori" }
+    },
+    {
+      "name": "03. GET daftar pelanggan",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/pelanggan" }
+    },
+    {
+      "name": "04. GET detail pelanggan (200)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/pelanggan/1" }
+    },
+    {
+      "name": "05. GET detail pelanggan (404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/pelanggan/999999" }
+    },
+    {
+      "name": "06. POST pelanggan baru (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"Dewi Anggraini\",\n  \"email\": \"dewi@contoh.id\",\n  \"no_hp\": \"081233334444\",\n  \"alamat\": \"Jl. Melati No. 9, Gresik\"\n}"
+        },
+        "url": "{{baseUrl}}/api/pelanggan"
+      }
+    },
+    {
+      "name": "07. PUT ubah pelanggan (200)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama\": \"Dewi Anggraini Putri\",\n  \"email\": \"dewi@contoh.id\",\n  \"no_hp\": \"081233334444\",\n  \"alamat\": \"Jl. Melati No. 9, Gresik\"\n}"
+        },
+        "url": "{{baseUrl}}/api/pelanggan/5"
+      }
+    },
+    {
+      "name": "08. DELETE pelanggan (204)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/pelanggan/5" }
+    },
+    {
+      "name": "09. GET daftar produk + filter",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/produk?q=Kopi" }
+    },
+    {
+      "name": "10. POST produk baru (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kode_produk\": \"UMK-099\",\n  \"nama_produk\": \"Madu Hutan Gresik 250g\",\n  \"id_kategori\": 1,\n  \"harga\": 38000,\n  \"stok\": 10\n}"
+        },
+        "url": "{{baseUrl}}/api/produk"
+      }
+    },
+    {
+      "name": "11. PUT ubah produk (200)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_produk\": \"Madu Hutan Gresik 250g\",\n  \"id_kategori\": 1,\n  \"harga\": 40000,\n  \"stok\": 12\n}"
+        },
+        "url": "{{baseUrl}}/api/produk/8"
+      }
+    },
+    {
+      "name": "12. DELETE produk (204)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/produk/8" }
+    },
+    {
+      "name": "13. GET daftar pesanan",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/pesanan" }
+    },
+    {
+      "name": "14. GET detail pesanan beserta item",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/pesanan/1" }
+    },
+    {
+      "name": "15. PATCH status pesanan",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"Dikirim\"\n}" },
+        "url": "{{baseUrl}}/api/pesanan/1/status"
+      }
+    },
+    {
+      "name": "16. POST checkout BERHASIL (201, stok turun)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_pelanggan\": 2,\n  \"items\": [\n    {\"id_produk\": 1, \"jumlah\": 2},\n    {\"id_produk\": 7, \"jumlah\": 1}\n  ],\n  \"catatan\": \"Uji checkout berhasil\"\n}"
+        },
+        "url": "{{baseUrl}}/api/checkout"
+      }
+    },
+    {
+      "name": "17. POST checkout GAGAL -> rollback (409, tanpa perubahan)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_pelanggan\": 2,\n  \"items\": [\n    {\"id_produk\": 1, \"jumlah\": 2},\n    {\"id_produk\": 7, \"jumlah\": 999}\n  ],\n  \"catatan\": \"Uji rollback\"\n}"
+        },
+        "url": "{{baseUrl}}/api/checkout"
+      }
+    }
+  ]
+}
