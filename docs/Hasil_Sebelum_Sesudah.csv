@@ -1,0 +1,5 @@
+﻿query,sebelum_ms,sesudah_ms,catatan
+Q1 LIKE / FULLTEXT,21.0,38.8,Eksperimen berbeda semantik
+Q2 Kategori + harga,15.7,0.741,Indeks (id_kategori + harga)
+Q3 Status + tanggal,26.6,0.988,Indeks (status + tanggal_pesanan DESC)
+Q4 Rekap penjualan,172.0,35.6,Covering (id_produk + jumlah)
